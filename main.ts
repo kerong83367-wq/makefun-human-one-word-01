@@ -9,10 +9,14 @@ const LINE = 'relentless';
 // The competition gate for this entry: a single word, at most 30 characters.
 const LIMIT = 30;
 
-if (LINE.length > LIMIT || LINE.includes(' ')) {
-  console.error(`entry must be one word of at most ${LIMIT} characters`);
-  process.exit(1);
+function checkEntry(line: string, limit: number): void {
+  if (line.length > limit || line.includes(' ')) {
+    console.error(`entry must be one word of at most ${limit} characters`);
+    process.exit(1);
+  }
 }
+
+checkEntry(LINE, LIMIT);
 
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(out, { recursive: true });
